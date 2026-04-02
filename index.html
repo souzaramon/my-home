@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: Inter, Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .bg-image {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 90vh;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: 90vh;
+      gap: 20px;
+      padding: 20px;
+      width: 65%;
+    }
+
+    .column {
+      background: rgba(5,5,5,0.9);
+      border: 1px solid #111;
+      padding: 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    h2 {
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .card {
+      background: #0b0b0b;
+      border: 1px solid #1a1a1a;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    li {
+      line-height: 1.5;
+      padding-left: 10px;
+      position: relative;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 4px;
+      height: 4px;
+      background: #888;
+      border-radius: 50%;
+    }
+
+    li ul {
+      margin-top: 8px;
+      padding-left: 10px;
+      border-left: 1px solid #222;
+    }
+
+    li ul li::before {
+      background: #555;
+    }
+
+    /* TODO */
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .todo-item:hover {
+      background: #111;
+    }
+
+    /* CUSTOM CHECKBOX */
+    input[type="checkbox"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1px solid #fff;
+      border-radius: 4px;
+      background: #000;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    input[type="checkbox"]:hover {
+      border-color: #ccc;
+      box-shadow: 0 0 4px rgba(255,255,255,0.3);
+    }
+
+    input[type="checkbox"]:checked {
+      background: #fff;
+    }
+
+    input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 5px;
+      width: 3px;
+      height: 7px;
+      border: solid #000;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    input[type="checkbox"]:checked + label {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    .grid-days {
+      display: grid;
+      grid-template-columns: repeat(20, 14px);
+      gap: 5px;
+    }
+
+    .day-box {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #666;
+      border-radius: 3px;
+    }
+
+    .day-box.complete {
+      background: #fff;
+      border-color: #fff;
+    }
+
+    /* LINKS COM ICONES */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      opacity: 0.75;
+      font-size: 14px;
+    }
+
+    .link-item:hover { opacity: 1; }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+<body>
+  <img class="bg-image" src="frieren.jpg" />
+  <div class="container">
+
+    <div class="column">
+      <h2>Regras</h2>
+      <div class="card">
+        <ul>
+          <li><b>Nunca digitar coisas negativas a pessoas no chat.</b></li>
+          <li>Revisar 2 jogos por dia:
+            <ul>
+              <li>2 mortes, 2 kills, tirar aprendizado</li>
+              <li>Máximo 15min</li>
+            </ul>
+          </li>
+          <li>30min modo treino</li>
+          <li>MMR de cu é rola.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="grid-days" id="daysGrid"></div>
+
+      <h2>Todo</h2>
+      <div class="card" id="todoList"></div>
+    </div>
+
+    <div class="column">
+      <div class="card links">
+        <a class="link-item" href="https://www.notion.so/2bfe26-75c1d8f215194a13a3e9ab77214b6f63" target="_blank">
+          <span class="icon">📝</span> Notion
+        </a>
+        <a class="link-item" href="https://www.youtube.com/" target="_blank">
+          <span class="icon">▶</span> YouTube
+        </a>
+        <a class="link-item" href="https://github.com/Symph-tech?tab=repositories" target="_blank">
+          <span class="icon">🐙</span> Symph
+        </a>
+        <a class="link-item" href="https://github.com/moptecnologia/MopWeb" target="_blank">
+          <span class="icon">🐙</span> MopWeb
+        </a>
+        <a class="link-item" href="https://app.hub.la/m/QjyDnFeZUSxapaBVxJjo/p/GQOz1bVP" target="_blank">
+          <span class="icon">🎮</span> Curso Astini
+        </a>
+        <a class="link-item" href="https://hotmart.com/pt-br/club/clube-11k-com-k13/products/5465775/content/k7QRqYmqOy?access_source=hub_home_product_card" target="_blank">
+          <span class="icon">🎮</span> Curso K13
+        </a>
+        <a class="link-item" href="https://dota2protracker.com/" target="_blank">
+          <span class="icon">🎮</span> Dota 2 Pro Tracker
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const todos = [
+      "Acordar as 9:00",
+      "Caminhar +30min",
+      "DOTA: Assistir 1 replay immortal",
+      "DOTA: 30min practice mode",
+      "DOTA: Assistir 1 replay meu",
+      "Dormir as 00:00"
+    ];
+
+    const todayKey = new Date().toISOString().split('T')[0];
+    const saved = JSON.parse(localStorage.getItem(todayKey) || "{}");
+
+    const container = document.getElementById("todoList");
+
+    function save() {
+      localStorage.setItem(todayKey, JSON.stringify(saved));
+      renderDays();
+    }
+
+    todos.forEach((text, i) => {
+      const div = document.createElement("div");
+      div.className = "todo-item";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.id = "todo-" + i;
+      checkbox.checked = saved[i] || false;
+
+      checkbox.onchange = () => {
+        saved[i] = checkbox.checked;
+        save();
+      };
+
+      const label = document.createElement("label");
+      label.htmlFor = checkbox.id;
+      label.textContent = text;
+
+      div.appendChild(checkbox);
+      div.appendChild(label);
+      container.appendChild(div);
+    });
+
+    function renderDays() {
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < 200; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toISOString().split('T')[0];
+        const data = JSON.parse(localStorage.getItem(key) || "{}");
+
+        const box = document.createElement("div");
+        box.className = "day-box";
+
+        const complete = todos.every((_, idx) => data[idx]);
+        if (complete) box.classList.add("complete");
+
+        grid.appendChild(box);
+      }
+    }
+
+    renderDays();
+  </script>
+</body>
+</html>
