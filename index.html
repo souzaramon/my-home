@@ -2,325 +2,1092 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road to Immortal</title>
+  <link rel="icon" href="logo.png">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:         #0c0c0c;
+      --bg1:        #111111;
+      --bg2:        #161616;
+      --bg3:        #1c1c1c;
+      --border:     #1f1f1f;
+      --border2:    #2b2b2b;
+      --text:       #d4d4d4;
+      --text2:      #888;
+      --text3:      #444;
+      --gold:       #c89b3c;
+      --gold-dim:   rgba(200,155,60,.15);
+      --gold-mid:   #7a5e20;
+      --red:        #8b2020;
+      --green:      #1f6b3c;
+      --green-text: #4ade80;
+      --r:          5px;
+      --r-sm:       3px;
+    }
+
+    html, body { height: 100%; overflow: hidden; }
 
     body {
-      background: #000;
-      color: #fff;
-      font-family: Inter, Arial, sans-serif;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      position: relative;
-    }
-
-    .bg-image {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      height: 90vh;
-      opacity: 0.9;
-      pointer-events: none;
-    }
-
-    .container {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      height: 90vh;
-      gap: 20px;
-      padding: 20px;
-      width: 65%;
-    }
-
-    .column {
-      background: rgba(5,5,5,0.9);
-      border: 1px solid #111;
-      padding: 20px;
-      border-radius: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      backdrop-filter: blur(4px);
     }
 
-    h2 {
-      font-size: 16px;
-      letter-spacing: 1px;
+    /* ───── HEADER ───── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--bg1);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 12px;
+    }
+    .h-left { display: flex; align-items: center; gap: 12px; }
+    .h-logo { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(200,155,60,.4)); }
+    .h-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      color: var(--gold);
       text-transform: uppercase;
-      opacity: 0.7;
+      white-space: nowrap;
     }
+    .h-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .h-date { font-size: 13px; color: var(--text2); letter-spacing: 1px; white-space: nowrap; }
 
-    .card {
-      background: #0b0b0b;
-      border: 1px solid #1a1a1a;
-      border-radius: 12px;
-      padding: 15px;
+    .badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
+    .badge-empty    { background: rgba(40,40,40,.5); color: var(--text3); border: 1px solid var(--border2); }
+    .badge-progress { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(200,155,60,.35); }
+    .badge-done     { background: rgba(31,107,60,.25); color: var(--green-text); border: 1px solid rgba(31,107,60,.5); }
 
-    ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    li {
-      line-height: 1.5;
-      padding-left: 10px;
-      position: relative;
-    }
-
-    li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 4px;
-      height: 4px;
-      background: #888;
-      border-radius: 50%;
-    }
-
-    li ul {
-      margin-top: 8px;
-      padding-left: 10px;
-      border-left: 1px solid #222;
-    }
-
-    li ul li::before {
-      background: #555;
-    }
-
-    /* TODO */
-    .todo-item {
-      display: flex;
+    .view-bar {
+      display: none;
       align-items: center;
       gap: 10px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      transition: background 0.2s;
+      background: rgba(200,155,60,.08);
+      border: 1px solid rgba(200,155,60,.25);
+      border-radius: var(--r-sm);
+      padding: 5px 12px;
     }
-
-    .todo-item:hover {
-      background: #111;
-    }
-
-    /* CUSTOM CHECKBOX */
-    input[type="checkbox"] {
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border: 1px solid #fff;
-      border-radius: 4px;
-      background: #000;
+    .view-bar.on { display: flex; }
+    .view-bar-label { font-size: 13px; color: var(--gold); letter-spacing: 1px; }
+    .btn-back {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 3px 9px;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
-      position: relative;
-      transition: all 0.2s ease;
+      letter-spacing: .5px;
+      transition: opacity .15s;
     }
+    .btn-back:hover { opacity: .8; }
 
-    input[type="checkbox"]:hover {
-      border-color: #ccc;
-      box-shadow: 0 0 4px rgba(255,255,255,0.3);
-    }
-
-    input[type="checkbox"]:checked {
-      background: #fff;
-    }
-
-    input[type="checkbox"]:checked::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 5px;
-      width: 3px;
-      height: 7px;
-      border: solid #000;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
-    }
-
-    label {
-      cursor: pointer;
-      user-select: none;
-    }
-
-    input[type="checkbox"]:checked + label {
-      text-decoration: line-through;
-      opacity: 0.5;
-    }
-
-    .grid-days {
+    /* ───── LAYOUT ───── */
+    .layout {
       display: grid;
-      grid-template-columns: repeat(20, 14px);
-      gap: 5px;
+      grid-template-columns: 264px 1fr;
+      flex: 1;
+      overflow: hidden;
     }
 
-    .day-box {
-      width: 14px;
-      height: 14px;
-      border: 1px solid #666;
-      border-radius: 3px;
-    }
-
-    .day-box.complete {
-      background: #fff;
-      border-color: #fff;
-    }
-
-    /* LINKS COM ICONES */
-    .links {
+    .sidebar {
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
-    .link-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: #fff;
-      opacity: 0.75;
-      font-size: 14px;
+    .content {
+      overflow-y: auto;
+      padding: 20px 24px;
     }
 
-    .link-item:hover { opacity: 1; }
+    /* ───── SECTIONS ───── */
+    .sec { padding: 16px 14px; border-bottom: 1px solid var(--border); }
+    .sec-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .sec-title { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; color: var(--text2); text-transform: uppercase; }
 
-    .icon {
-      width: 16px;
-      height: 16px;
+    /* ───── BUTTONS ───── */
+    .btn {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--text2);
+      padding: 4px 9px;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      cursor: pointer;
+      letter-spacing: .5px;
+      transition: border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .btn-x {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--text3);
+      width: 20px; height: 20px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: border-color .15s, color .15s;
+      line-height: 1;
+    }
+    .btn-x:hover { border-color: #8b2020; color: #c0392b; }
+
+    .btn-primary {
+      background: var(--gold);
+      border: none;
+      color: #000;
+      padding: 7px 14px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: .5px;
+      transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: .85; }
+
+    /* ───── HEROES ───── */
+    .heroes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 5px;
+    }
+    .hero-cell {
+      aspect-ratio: 1;
+      position: relative;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      transition: border-color .15s;
+    }
+    .hero-cell:hover { border-color: var(--border2); }
+    .hero-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-cell .hero-fallback {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--text3);
+      text-align: center; padding: 3px;
+      line-height: 1.2;
+    }
+    .hero-cell .hero-lbl {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,.85); font-size: 9px; text-align: center;
+      padding: 2px 1px; opacity: 0; transition: opacity .15s;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .hero-cell .hero-del {
+      position: absolute; top: 2px; right: 2px;
+      width: 14px; height: 14px;
+      background: rgba(139,32,32,.92); border: none; border-radius: 2px;
+      color: #fff; font-size: 12px; cursor: pointer;
+      display: none; align-items: center; justify-content: center; line-height: 1;
+    }
+    .hero-cell:hover .hero-lbl { opacity: 1; }
+    .hero-cell:hover .hero-del { display: flex; }
+    .empty-hint { font-size: 12px; color: var(--text3); text-align: center; padding: 14px 0; }
+
+    /* ───── LINKS ───── */
+    .link-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 9px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      margin-bottom: 5px;
+      transition: border-color .15s;
+    }
+    .link-item:last-child { margin-bottom: 0; }
+    .link-item:hover { border-color: var(--border2); }
+    .link-item a {
+      flex: 1; color: var(--gold); text-decoration: none;
+      font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .link-item a:hover { text-decoration: underline; }
+
+    /* ───── TASKS ───── */
+    .tasks-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; gap: 10px;
+    }
+    .tasks-hd-left { display: flex; align-items: center; gap: 8px; }
+    .tasks-hd-right { display: flex; gap: 6px; }
+    .tasks-count { font-size: 12px; color: var(--text3); }
+
+    .task-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px;
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      margin-bottom: 7px;
+      transition: border-color .15s;
+    }
+    .task-item:last-child { margin-bottom: 0; }
+    .task-item:hover { border-color: var(--border2); }
+    .task-item.done { opacity: .45; }
+    .task-item.done .task-lbl { text-decoration: line-through; color: var(--text2); }
+
+    .chk {
+      width: 17px; height: 17px; flex-shrink: 0;
+      border: 2px solid var(--border2); border-radius: 3px;
+      cursor: pointer; position: relative;
+      transition: background .15s, border-color .15s;
+    }
+    .chk.on { background: var(--gold); border-color: var(--gold); }
+    .chk.on::after {
+      content: '✓'; position: absolute; top: -1px; left: 2px;
+      font-size: 13px; color: #000; font-weight: 700;
+    }
+    .chk.view-chk { cursor: default; }
+
+    .task-lbl { flex: 1; cursor: pointer; user-select: none; }
+    .task-lbl.no-click { cursor: default; }
+    .task-view-tag { font-size: 12px; color: var(--text3); flex-shrink: 0; }
+    .task-view-tag.done-tag { color: var(--green-text); opacity: .7; }
+
+    .tasks-empty {
+      text-align: center; padding: 48px 20px;
+      color: var(--text3); font-size: 14px; line-height: 1.8;
     }
 
+    /* ───── HERO TASK GROUPS ───── */
+    .task-group { margin-bottom: 18px; }
+    .task-group:last-child { margin-bottom: 0; }
+
+    .task-group-header {
+      display: flex; align-items: center; gap: 9px;
+      margin-bottom: 7px;
+      padding: 0 2px;
+    }
+    .task-group-header img {
+      width: 24px; height: 24px; border-radius: 3px;
+      object-fit: cover; border: 1px solid var(--border2);
+      flex-shrink: 0;
+    }
+    .task-group-header .hero-icon-placeholder {
+      width: 24px; height: 24px; border-radius: 3px;
+      background: var(--bg2); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--text3); flex-shrink: 0;
+    }
+    .task-group-name {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; color: var(--text2);
+      text-transform: uppercase;
+    }
+    .task-group-line {
+      flex: 1; height: 1px; background: var(--border);
+    }
+
+    .task-item.sub {
+      margin-left: 10px;
+      border-left: 2px solid var(--border2);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    .task-item.sub.done { border-left-color: var(--border); }
+
+    /* field select */
+    .field select {
+      width: 100%; background: var(--bg);
+      border: 1px solid var(--border2); color: var(--text);
+      padding: 7px 9px; border-radius: var(--r-sm);
+      font-size: 14px; outline: none;
+      transition: border-color .15s; cursor: pointer;
+    }
+    .field select:focus { border-color: var(--gold); }
+    .field select option { background: var(--bg1); }
+
+    /* ───── FOOTER / GRAPH ───── */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg1);
+      padding: 14px 20px 16px;
+      flex-shrink: 0;
+    }
+    .footer-hd { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .footer-title { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; color: var(--text2); text-transform: uppercase; }
+
+    .legend { display: flex; gap: 12px; align-items: center; }
+    .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text2); }
+    .lbox { width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+    .lbox-empty    { background: var(--bg2); border: 1px solid var(--border2); }
+    .lbox-partial  { background: linear-gradient(to bottom,#161616 35%,#7a5e20 35%,#7a5e20 65%,#161616 65%); border: 1px solid #2a2a2a; }
+    .lbox-done     { background: var(--gold); }
+
+    .graph-wrap { overflow-x: auto; }
+    .graph-root { display: inline-flex; flex-direction: column; gap: 0; user-select: none; }
+    .graph-months-row { display: flex; gap: 3px; padding-left: 22px; margin-bottom: 4px; }
+    .gm { font-size: 11px; color: var(--text3); width: 11px; flex-shrink: 0; white-space: nowrap; overflow: visible; }
+    .graph-body { display: flex; gap: 3px; align-items: flex-start; }
+    .graph-dlabels { display: flex; flex-direction: column; gap: 3px; margin-right: 4px; }
+    .gdl { font-size: 11px; color: var(--text3); height: 11px; line-height: 11px; text-align: right; width: 18px; }
+    .graph-weeks { display: flex; gap: 3px; }
+    .graph-week { display: flex; flex-direction: column; gap: 3px; }
+    .gday {
+      width: 11px; height: 11px; border-radius: 2px;
+      cursor: pointer; flex-shrink: 0;
+      transition: transform .1s;
+    }
+    .gday:hover { transform: scale(1.35); }
+    .gday.g-empty   { background: var(--bg2); border: 1px solid var(--border2); }
+    .gday.g-partial { background: linear-gradient(to bottom,#161616 35%,#7a5e20 35%,#7a5e20 65%,#161616 65%); border: 1px solid #2a2a2a; }
+    .gday.g-done    { background: var(--gold); }
+    .gday.g-future  { background: transparent; border: none; cursor: default; pointer-events: none; }
+    .gday.g-today   { box-shadow: 0 0 0 1px var(--gold); }
+    .gday.g-today.g-empty { box-shadow: 0 0 0 1px rgba(200,155,60,.5); }
+
+    /* ───── MODALS ───── */
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.78); z-index: 200;
+      align-items: center; justify-content: center;
+    }
+    .overlay.on { display: flex; }
+    .modal {
+      background: var(--bg1);
+      border: 1px solid var(--border2);
+      border-radius: var(--r);
+      padding: 22px;
+      width: 400px; max-width: 94vw;
+      max-height: 82vh; overflow-y: auto;
+      position: relative;
+    }
+    .modal-title {
+      font-size: 13px; font-weight: 800;
+      letter-spacing: 2.5px; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 18px;
+      padding-right: 24px;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none;
+      color: var(--text2); font-size: 21px; cursor: pointer;
+      line-height: 1; transition: color .15s;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; letter-spacing: 1.5px; color: var(--text2); text-transform: uppercase; margin-bottom: 5px; }
+    .field input {
+      width: 100%; background: var(--bg);
+      border: 1px solid var(--border2); color: var(--text);
+      padding: 7px 9px; border-radius: var(--r-sm);
+      font-size: 14px; outline: none;
+      transition: border-color .15s;
+    }
+    .field input:focus { border-color: var(--gold); }
+
+    .modal-footer { display: flex; gap: 7px; justify-content: flex-end; margin-top: 18px; }
+
+    .sep { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+    .mlist { max-height: 220px; overflow-y: auto; margin-bottom: 4px; }
+    .mitem {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 9px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--r-sm); margin-bottom: 5px; font-size: 13px;
+    }
+    .mitem:last-child { margin-bottom: 0; }
+    .mitem-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .mitem-left img { width: 22px; height: 22px; object-fit: cover; border-radius: 2px; flex-shrink: 0; }
+    .mitem-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .modal-note { font-size: 12px; color: var(--text3); margin-bottom: 14px; line-height: 1.6; }
+
+    /* ───── SCROLLBAR ───── */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
   </style>
 </head>
 <body>
-  <img class="bg-image" src="./frieren.jpg" />
-  <div class="container">
 
-    <div class="column">
-      <h2>Regras</h2>
-      <div class="card">
-        <ul>
-          <li><b>Nunca digitar coisas negativas a pessoas no chat.</b></li>
-          <li>Revisar 2 jogos por dia:
-            <ul>
-              <li>2 mortes, 2 kills, tirar aprendizado</li>
-              <li>Máximo 15min</li>
-            </ul>
-          </li>
-          <li>30min modo treino</li>
-          <li>MMR de cu é rola.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="column">
-      <div class="grid-days" id="daysGrid"></div>
-
-      <h2>Todo</h2>
-      <div class="card" id="todoList"></div>
-    </div>
-
-    <div class="column">
-      <div class="card links">
-        <a class="link-item" href="https://www.notion.so/2bfe26-75c1d8f215194a13a3e9ab77214b6f63" target="_blank">
-          <span class="icon">📝</span> Notion
-        </a>
-        <a class="link-item" href="https://www.youtube.com/" target="_blank">
-          <span class="icon">▶</span> YouTube
-        </a>
-        <a class="link-item" href="https://github.com/Symph-tech?tab=repositories" target="_blank">
-          <span class="icon">🐙</span> Symph
-        </a>
-        <a class="link-item" href="https://github.com/moptecnologia/MopWeb" target="_blank">
-          <span class="icon">🐙</span> MopWeb
-        </a>
-        <a class="link-item" href="https://app.hub.la/m/QjyDnFeZUSxapaBVxJjo/p/GQOz1bVP" target="_blank">
-          <span class="icon">🎮</span> Curso Astini
-        </a>
-        <a class="link-item" href="https://hotmart.com/pt-br/club/clube-11k-com-k13/products/5465775/content/k7QRqYmqOy?access_source=hub_home_product_card" target="_blank">
-          <span class="icon">🎮</span> Curso K13
-        </a>
-        <a class="link-item" href="https://dota2protracker.com/" target="_blank">
-          <span class="icon">🎮</span> Dota 2 Pro Tracker
-        </a>
-      </div>
-    </div>
-
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="h-left">
+    <img src="logo.png" alt="logo" class="h-logo" onerror="this.style.display='none'">
+    <span class="h-title">Road to Immortal</span>
   </div>
+  <div class="h-right">
+    <div id="view-bar" class="view-bar">
+      <span id="view-bar-label" class="view-bar-label"></span>
+      <button class="btn-back" onclick="exitView()">← hoje</button>
+    </div>
+    <span id="h-date" class="h-date"></span>
+    <span id="day-badge" class="badge badge-empty">—</span>
+    <button class="btn" onclick="openModal('modal-io')" title="Import / Export">⇅ IO</button>
+  </div>
+</header>
 
-  <script>
-    const todos = [
-      "Acordar as 9:00",
-      "Caminhar +30min",
-      "DOTA: Assistir 1 replay immortal",
-      "DOTA: 30min practice mode",
-      "DOTA: Assistir 1 replay meu",
-      "Dormir as 00:00"
-    ];
+<!-- ═══ LAYOUT ═══ -->
+<div class="layout">
 
-    const todayKey = new Date().toISOString().split('T')[0];
-    const saved = JSON.parse(localStorage.getItem(todayKey) || "{}");
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sec">
+      <div class="sec-hd">
+        <span class="sec-title">Heroes</span>
+        <button class="btn" onclick="openModal('modal-heroes')">Manage</button>
+      </div>
+      <div id="heroes-grid" class="heroes-grid"></div>
+    </div>
 
-    const container = document.getElementById("todoList");
+    <div class="sec">
+      <div class="sec-hd">
+        <span class="sec-title">Important Links</span>
+        <button class="btn" onclick="openModal('modal-links')">Manage</button>
+      </div>
+      <div id="links-list"></div>
+    </div>
+  </aside>
 
-    function save() {
-      localStorage.setItem(todayKey, JSON.stringify(saved));
-      renderDays();
-    }
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="tasks-hd">
+      <div class="tasks-hd-left">
+        <span class="sec-title" id="tasks-title">Today's Tasks</span>
+        <span id="tasks-count" class="tasks-count"></span>
+      </div>
+      <div id="tasks-actions" class="tasks-hd-right">
+        <button class="btn" onclick="openModal('modal-tasks')">Manage Tasks</button>
+      </div>
+    </div>
+    <div id="tasks-list"></div>
+  </div>
+</div>
 
-    todos.forEach((text, i) => {
-      const div = document.createElement("div");
-      div.className = "todo-item";
+<!-- ═══ FOOTER / GRAPH ═══ -->
+<footer>
+  <div class="footer-hd">
+    <span class="footer-title">Activity</span>
+    <div class="legend">
+      <div class="legend-item"><div class="lbox lbox-empty"></div>Vazio</div>
+      <div class="legend-item"><div class="lbox lbox-partial"></div>Incompleto</div>
+      <div class="legend-item"><div class="lbox lbox-done"></div>Completo</div>
+    </div>
+  </div>
+  <div class="graph-wrap">
+    <div id="activity-graph" class="graph-root"></div>
+  </div>
+</footer>
 
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.id = "todo-" + i;
-      checkbox.checked = saved[i] || false;
+<!-- ═══ MODALS ═══ -->
 
-      checkbox.onchange = () => {
-        saved[i] = checkbox.checked;
-        save();
-      };
+<!-- HEROES -->
+<div id="modal-heroes" class="overlay" onclick="overlayClick(event,'modal-heroes')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-heroes')">×</button>
+    <div class="modal-title">Manage Heroes</div>
+    <div id="heroes-mlist" class="mlist"></div>
+    <hr class="sep">
+    <div class="field"><label>Nome do Herói</label><input id="hero-name" placeholder="ex: Invoker"></div>
+    <div class="field"><label>URL do Ícone</label><input id="hero-icon" placeholder="https://..."></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-heroes')">Fechar</button>
+      <button class="btn-primary" onclick="addHero()">Adicionar</button>
+    </div>
+  </div>
+</div>
 
-      const label = document.createElement("label");
-      label.htmlFor = checkbox.id;
-      label.textContent = text;
+<!-- LINKS -->
+<div id="modal-links" class="overlay" onclick="overlayClick(event,'modal-links')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-links')">×</button>
+    <div class="modal-title">Important Links</div>
+    <div id="links-mlist" class="mlist"></div>
+    <hr class="sep">
+    <div class="field"><label>Label</label><input id="link-title" placeholder="ex: Dotabuff"></div>
+    <div class="field"><label>URL</label><input id="link-url" placeholder="https://..."></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-links')">Fechar</button>
+      <button class="btn-primary" onclick="addLink()">Adicionar</button>
+    </div>
+  </div>
+</div>
 
-      div.appendChild(checkbox);
-      div.appendChild(label);
-      container.appendChild(div);
-    });
+<!-- MANAGE TASKS -->
+<div id="modal-tasks" class="overlay" onclick="overlayClick(event,'modal-tasks')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-tasks')">×</button>
+    <div class="modal-title">Manage Tasks</div>
+    <p class="modal-note">Tarefas se repetem todo dia. Remover não afeta dias anteriores.</p>
+    <div id="tasks-mlist" class="mlist"></div>
+    <hr class="sep">
+    <div class="field">
+      <label>Nova Tarefa</label>
+      <input id="task-input" placeholder="ex: CS + Invoker" onkeydown="if(event.key==='Enter')addTask()">
+    </div>
+    <div class="field">
+      <label>Herói (opcional)</label>
+      <select id="task-hero-select">
+        <option value="">— Nenhum (tarefa geral)</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-tasks')">Fechar</button>
+      <button class="btn-primary" onclick="addTask()">Adicionar</button>
+    </div>
+  </div>
+</div>
 
-    function renderDays() {
-      const grid = document.getElementById("daysGrid");
-      grid.innerHTML = "";
+<!-- IMPORT / EXPORT -->
+<div id="modal-io" class="overlay" onclick="overlayClick(event,'modal-io')">
+  <div class="modal" style="width:480px">
+    <button class="modal-close" onclick="closeModal('modal-io')">×</button>
+    <div class="modal-title">Import / Export</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <button class="btn-primary" onclick="doExport()" style="flex:1">Exportar JSON</button>
+      <button class="btn" onclick="doImport()" style="flex:1">Importar JSON</button>
+    </div>
+    <div class="field">
+      <label>JSON</label>
+      <textarea id="io-json" style="width:100%;height:220px;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:var(--r-sm);font-size:12px;font-family:monospace;resize:vertical;outline:none;transition:border-color .15s" placeholder="Cole aqui para importar, ou clique Exportar para ver seus dados..." onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border2)'"></textarea>
+    </div>
+    <div id="io-msg" style="font-size:12px;color:var(--text3);min-height:18px"></div>
+  </div>
+</div>
 
-      for (let i = 0; i < 200; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        const key = d.toISOString().split('T')[0];
-        const data = JSON.parse(localStorage.getItem(key) || "{}");
+<script>
+// ══════════════════════════════════════
+//  STORAGE
+// ══════════════════════════════════════
+const K = {
+  heroes: 'rti_heroes',
+  links:  'rti_links',
+  tasks:  'rti_tasks',   // global recurring task list [{id, label}]
+  daily:  'rti_daily',   // per-day snapshots {"YYYY-MM-DD": [{id, label, done}]}
+};
 
-        const box = document.createElement("div");
-        box.className = "day-box";
+function ls(key)      { try { return JSON.parse(localStorage.getItem(key)) || null; } catch { return null; } }
+function ss(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+function uid()        { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
 
-        const complete = todos.every((_, idx) => data[idx]);
-        if (complete) box.classList.add("complete");
+// ══════════════════════════════════════
+//  DATES
+// ══════════════════════════════════════
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+function pad(n) { return String(n).padStart(2,'0'); }
+function localDate(ds) { const [y,m,d] = ds.split('-').map(Number); return new Date(y, m-1, d, 12); }
+function fmtDisplay(ds) {
+  return localDate(ds).toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+}
 
-        grid.appendChild(box);
+// ══════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════
+let viewDate = null; // null = today
+
+// ══════════════════════════════════════
+//  HEROES
+// ══════════════════════════════════════
+function getHeroes()     { return ls(K.heroes) || []; }
+function saveHeroes(arr) { ss(K.heroes, arr); }
+
+function addHero() {
+  const name = $('hero-name').value.trim();
+  const icon = $('hero-icon').value.trim();
+  if (!name) return;
+  const h = getHeroes();
+  h.push({ id: uid(), name, icon });
+  saveHeroes(h);
+  $('hero-name').value = '';
+  $('hero-icon').value = '';
+  renderHeroes();
+  renderHeroesMlist();
+}
+
+function delHero(id) {
+  saveHeroes(getHeroes().filter(h => h.id !== id));
+  renderHeroes();
+  renderHeroesMlist();
+}
+
+function renderHeroes() {
+  const heroes = getHeroes();
+  const g = $('heroes-grid');
+  if (!heroes.length) { g.innerHTML = '<div class="empty-hint">Nenhum herói</div>'; return; }
+  g.innerHTML = heroes.map(h => `
+    <div class="hero-cell" title="${eh(h.name)}">
+      ${h.icon
+        ? `<img src="${ea(h.icon)}" alt="${eh(h.name)}" onerror="this.parentNode.innerHTML='<div class=hero-fallback>${eh(h.name)}</div><div class=hero-lbl>${eh(h.name)}</div><button class=hero-del onclick=delHero(&quot;${h.id}&quot;)>×</button>'">`
+        : `<div class="hero-fallback">${eh(h.name)}</div>`
       }
-    }
+      <div class="hero-lbl">${eh(h.name)}</div>
+      <button class="hero-del" onclick="delHero('${h.id}');event.stopPropagation()">×</button>
+    </div>
+  `).join('');
+}
 
-    renderDays();
-  </script>
+function renderHeroesMlist() {
+  const heroes = getHeroes();
+  const el = $('heroes-mlist');
+  if (!heroes.length) { el.innerHTML = '<div class="empty-hint">Nenhum herói adicionado</div>'; return; }
+  el.innerHTML = heroes.map(h => `
+    <div class="mitem">
+      <div class="mitem-left">
+        ${h.icon ? `<img src="${ea(h.icon)}" alt="" onerror="this.style.display='none'">` : ''}
+        <span>${eh(h.name)}</span>
+      </div>
+      <button class="btn-x" onclick="delHero('${h.id}')">×</button>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════
+//  LINKS
+// ══════════════════════════════════════
+function getLinks()     { return ls(K.links) || []; }
+function saveLinks(arr) { ss(K.links, arr); }
+
+function addLink() {
+  const title = $('link-title').value.trim();
+  const url   = $('link-url').value.trim();
+  if (!title || !url) return;
+  const links = getLinks();
+  links.push({ id: uid(), title, url });
+  saveLinks(links);
+  $('link-title').value = '';
+  $('link-url').value = '';
+  renderLinks();
+  renderLinksMlist();
+}
+
+function delLink(id) {
+  saveLinks(getLinks().filter(l => l.id !== id));
+  renderLinks();
+  renderLinksMlist();
+}
+
+function renderLinks() {
+  const links = getLinks();
+  const el = $('links-list');
+  if (!links.length) { el.innerHTML = '<div class="empty-hint">Nenhum link</div>'; return; }
+  el.innerHTML = links.map(l => `
+    <div class="link-item">
+      <a href="${ea(l.url)}" target="_blank" rel="noopener noreferrer">${eh(l.title)}</a>
+      <button class="btn-x" onclick="delLink('${l.id}')">×</button>
+    </div>
+  `).join('');
+}
+
+function renderLinksMlist() {
+  const links = getLinks();
+  const el = $('links-mlist');
+  if (!links.length) { el.innerHTML = '<div class="empty-hint">Nenhum link adicionado</div>'; return; }
+  el.innerHTML = links.map(l => `
+    <div class="mitem">
+      <div class="mitem-left">
+        <a href="${ea(l.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:none;font-size:13px">${eh(l.title)}</a>
+      </div>
+      <button class="btn-x" onclick="delLink('${l.id}')">×</button>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════
+//  GLOBAL TASK LIST (recurring)
+// ══════════════════════════════════════
+function getGlobalTasks()     { return ls(K.tasks) || []; }
+function saveGlobalTasks(arr) { ss(K.tasks, arr); }
+
+function addTask() {
+  const label  = $('task-input').value.trim();
+  const heroId = $('task-hero-select').value || null;
+  if (!label) return;
+
+  // Add to global list
+  const global = getGlobalTasks();
+  const newTask = { id: uid(), label, heroId };
+  global.push(newTask);
+  saveGlobalTasks(global);
+
+  // Also add to today's snapshot if it already exists
+  const today = todayStr();
+  const daily = getDaily();
+  if (daily[today]) {
+    daily[today].push({ id: uid(), label, heroId, done: false });
+    saveDaily(daily);
+  }
+
+  $('task-input').value = '';
+  $('task-hero-select').value = '';
+  renderTasksMlist();
+  renderTasks();
+  updateBadge();
+}
+
+function delGlobalTask(id) {
+  const task = getGlobalTasks().find(t => t.id === id);
+  // Remove from global list
+  saveGlobalTasks(getGlobalTasks().filter(t => t.id !== id));
+  // Remove from today's snapshot — past days are untouched
+  if (task) {
+    const today = todayStr();
+    const daily = getDaily();
+    if (daily[today]) {
+      daily[today] = daily[today].filter(t => t.label !== task.label || t.heroId !== task.heroId);
+      saveDaily(daily);
+    }
+  }
+  renderTasksMlist();
+  renderTasks();
+  updateBadge();
+  renderGraph();
+}
+
+function renderTasksMlist() {
+  const tasks  = getGlobalTasks();
+  const heroes = getHeroes();
+  const el = $('tasks-mlist');
+  if (!tasks.length) { el.innerHTML = '<div class="empty-hint">Nenhuma tarefa cadastrada</div>'; return; }
+  el.innerHTML = tasks.map(t => {
+    const hero = t.heroId ? heroes.find(h => h.id === t.heroId) : null;
+    const heroTag = hero
+      ? `<span style="font-size:10px;color:var(--gold);margin-left:4px;opacity:.7">${eh(hero.name)}</span>`
+      : '';
+    return `
+      <div class="mitem">
+        <div class="mitem-left">
+          ${hero && hero.icon ? `<img src="${ea(hero.icon)}" alt="" onerror="this.style.display='none'">` : ''}
+          <span>${eh(t.label)}</span>${heroTag}
+        </div>
+        <button class="btn-x" onclick="delGlobalTask('${t.id}')">×</button>
+      </div>
+    `;
+  }).join('');
+
+  // Populate hero select
+  const sel = $('task-hero-select');
+  if (sel) {
+    const current = sel.value;
+    sel.innerHTML = '<option value="">— Nenhum (tarefa geral)</option>' +
+      heroes.map(h => `<option value="${h.id}"${current === h.id ? ' selected' : ''}>${eh(h.name)}</option>`).join('');
+  }
+}
+
+// ══════════════════════════════════════
+//  DAILY SNAPSHOTS
+// ══════════════════════════════════════
+function getDaily()      { return ls(K.daily) || {}; }
+function saveDaily(obj)  { ss(K.daily, obj); }
+
+function getTasksFor(ds) { return (getDaily()[ds]) || null; }
+
+function initToday() {
+  const today = todayStr();
+  const daily = getDaily();
+  if (!daily[today]) {
+    // Snapshot global tasks as fresh instances for today
+    daily[today] = getGlobalTasks().map(t => ({ id: uid(), label: t.label, done: false }));
+    saveDaily(daily);
+  }
+}
+
+function toggleTask(ds, id) {
+  const daily = getDaily();
+  if (!daily[ds]) return;
+  const t = daily[ds].find(t => t.id === id);
+  if (t) t.done = !t.done;
+  saveDaily(daily);
+  renderTasks();
+  updateBadge();
+  renderGraph();
+}
+
+function dayStatus(ds) {
+  const tasks = getTasksFor(ds);
+  if (!tasks || !tasks.length) return 'empty';
+  if (tasks.every(t => t.done)) return 'done';
+  return 'partial';
+}
+
+function taskItemHtml(t, ds, isToday) {
+  const sub = !!t.heroId;
+  return `
+    <div class="task-item${sub ? ' sub' : ''}${t.done ? ' done' : ''}">
+      <div class="chk${t.done ? ' on' : ''}${isToday ? '' : ' view-chk'}"
+           ${isToday ? `onclick="toggleTask('${ds}','${t.id}')"` : ''}></div>
+      <span class="task-lbl${isToday ? '' : ' no-click'}"
+            ${isToday ? `onclick="toggleTask('${ds}','${t.id}')"` : ''}>${eh(t.label)}</span>
+      ${!isToday ? `<span class="task-view-tag${t.done ? ' done-tag' : ''}">${t.done ? '✓ feito' : '○ não feito'}</span>` : ''}
+    </div>`;
+}
+
+function renderTasks() {
+  const ds        = viewDate || todayStr();
+  const tasks     = getTasksFor(ds);
+  const heroes    = getHeroes();
+  const isToday   = !viewDate;
+  const titleEl   = $('tasks-title');
+  const countEl   = $('tasks-count');
+  const actionsEl = $('tasks-actions');
+  const listEl    = $('tasks-list');
+
+  titleEl.textContent = isToday ? "Today's Tasks" : fmtDisplay(ds);
+  actionsEl.style.display = isToday ? 'flex' : 'none';
+
+  if (!tasks || !tasks.length) {
+    countEl.textContent = '';
+    listEl.innerHTML = `<div class="tasks-empty">${isToday
+      ? 'Sem tarefas. Adicione via <strong style="color:var(--gold)">Manage Tasks</strong>.'
+      : 'Sem tarefas registradas nesse dia.'
+    }</div>`;
+    return;
+  }
+
+  const doneCount = tasks.filter(t => t.done).length;
+  countEl.textContent = `${doneCount} / ${tasks.length}`;
+
+  // Split: general tasks (no hero) and per-hero tasks
+  const general     = tasks.filter(t => !t.heroId);
+  const heroIds     = [...new Set(tasks.filter(t => t.heroId).map(t => t.heroId))];
+
+  let html = '';
+
+  // General tasks group
+  if (general.length) {
+    html += `<div class="task-group">${general.map(t => taskItemHtml(t, ds, isToday)).join('')}</div>`;
+  }
+
+  // Hero groups
+  for (const heroId of heroIds) {
+    const hero      = heroes.find(h => h.id === heroId);
+    const heroTasks = tasks.filter(t => t.heroId === heroId);
+    const name      = hero ? hero.name : 'Herói removido';
+    const iconHtml  = hero && hero.icon
+      ? `<img src="${ea(hero.icon)}" alt="${eh(name)}" onerror="this.style.display='none';this.nextSibling.style.display='flex'">`
+      : '';
+    const placeholderStyle = (hero && hero.icon) ? 'display:none' : '';
+
+    html += `
+      <div class="task-group">
+        <div class="task-group-header">
+          ${iconHtml}
+          <div class="hero-icon-placeholder" style="${placeholderStyle}">${eh(name.slice(0,2))}</div>
+          <span class="task-group-name">${eh(name)}</span>
+          <div class="task-group-line"></div>
+        </div>
+        ${heroTasks.map(t => taskItemHtml(t, ds, isToday)).join('')}
+      </div>`;
+  }
+
+  listEl.innerHTML = html;
+}
+
+function updateBadge() {
+  const s  = dayStatus(todayStr());
+  const el = $('day-badge');
+  el.className = 'badge';
+  if (s === 'done') {
+    el.classList.add('badge-done');
+    el.textContent = 'DAY DONE ✓';
+  } else if (s === 'partial') {
+    el.classList.add('badge-progress');
+    el.textContent = 'IN PROGRESS';
+  } else {
+    el.classList.add('badge-empty');
+    el.textContent = '—';
+  }
+}
+
+// ══════════════════════════════════════
+//  VIEW MODE
+// ══════════════════════════════════════
+function enterView(ds) {
+  if (ds === todayStr()) return;
+  viewDate = ds;
+  $('view-bar').classList.add('on');
+  $('view-bar-label').textContent = fmtDisplay(ds).toUpperCase();
+  renderTasks();
+}
+
+function exitView() {
+  viewDate = null;
+  $('view-bar').classList.remove('on');
+  renderTasks();
+}
+
+// ══════════════════════════════════════
+//  ACTIVITY GRAPH
+// ══════════════════════════════════════
+function renderGraph() {
+  const today     = todayStr();
+  const todayDate = localDate(today);
+  const WEEKS     = 53;
+
+  const start = new Date(todayDate);
+  start.setDate(start.getDate() - (WEEKS * 7));
+  start.setDate(start.getDate() - start.getDay()); // align to Sunday
+
+  const weeks = [];
+  const cur = new Date(start);
+  while (cur <= todayDate) {
+    const week = [];
+    for (let d = 0; d < 7; d++) {
+      const ds = `${cur.getFullYear()}-${pad(cur.getMonth()+1)}-${pad(cur.getDate())}`;
+      const future = cur > todayDate;
+      week.push({ ds, isToday: ds === today, isFuture: future, status: future ? 'future' : dayStatus(ds) });
+      cur.setDate(cur.getDate() + 1);
+    }
+    weeks.push(week);
+  }
+
+  const MON = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  let lastM = -1;
+  const monthCells = weeks.map(wk => {
+    const first = wk.find(d => !d.isFuture);
+    if (first) {
+      const m = parseInt(first.ds.split('-')[1]) - 1;
+      if (m !== lastM) { lastM = m; return `<span class="gm">${MON[m]}</span>`; }
+    }
+    return '<span class="gm"></span>';
+  }).join('');
+
+  const dayLabels = ['','Seg','','Qua','','Sex',''].map(l => `<div class="gdl">${l}</div>`).join('');
+
+  const weeksHtml = weeks.map(wk => `
+    <div class="graph-week">
+      ${wk.map(d => {
+        if (d.isFuture) return '<div class="gday g-future"></div>';
+        const cls = `gday g-${d.status}${d.isToday ? ' g-today' : ''}`;
+        return `<div class="${cls}" title="${d.ds}" onclick="enterView('${d.ds}')"></div>`;
+      }).join('')}
+    </div>
+  `).join('');
+
+  $('activity-graph').innerHTML = `
+    <div class="graph-months-row">${monthCells}</div>
+    <div class="graph-body">
+      <div class="graph-dlabels">${dayLabels}</div>
+      <div class="graph-weeks">${weeksHtml}</div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════
+//  IMPORT / EXPORT
+// ══════════════════════════════════════
+function doExport() {
+  const data = {
+    heroes: ls(K.heroes) || [],
+    links:  ls(K.links)  || [],
+    tasks:  ls(K.tasks)  || [],
+    daily:  ls(K.daily)  || {},
+  };
+  $('io-json').value = JSON.stringify(data, null, 2);
+  $('io-msg').textContent = '✓ Dados exportados. Copie o JSON acima.';
+  $('io-msg').style.color = 'var(--green-text)';
+}
+
+function doImport() {
+  const raw = $('io-json').value.trim();
+  if (!raw) { ioMsg('Cole um JSON válido antes de importar.', true); return; }
+  let data;
+  try { data = JSON.parse(raw); } catch { ioMsg('JSON inválido.', true); return; }
+
+  if (typeof data !== 'object' || Array.isArray(data)) { ioMsg('Formato inválido.', true); return; }
+
+  if (data.heroes !== undefined) ss(K.heroes, data.heroes);
+  if (data.links  !== undefined) ss(K.links,  data.links);
+  if (data.tasks  !== undefined) ss(K.tasks,  data.tasks);
+  if (data.daily  !== undefined) ss(K.daily,  data.daily);
+
+  ioMsg('✓ Importado com sucesso!', false);
+  renderHeroes();
+  renderLinks();
+  renderTasks();
+  updateBadge();
+  renderGraph();
+}
+
+function ioMsg(msg, err) {
+  $('io-msg').textContent = msg;
+  $('io-msg').style.color = err ? '#c0392b' : 'var(--green-text)';
+}
+
+// ══════════════════════════════════════
+//  MODALS
+// ══════════════════════════════════════
+function populateHeroSelect(selId) {
+  const sel    = $(selId);
+  if (!sel) return;
+  const heroes = getHeroes();
+  sel.innerHTML = '<option value="">— Nenhum (tarefa geral)</option>' +
+    heroes.map(h => `<option value="${h.id}">${eh(h.name)}</option>`).join('');
+}
+
+function openModal(id) {
+  $(id).classList.add('on');
+  if (id === 'modal-heroes') renderHeroesMlist();
+  if (id === 'modal-links')  renderLinksMlist();
+  if (id === 'modal-tasks')  { renderTasksMlist(); populateHeroSelect('task-hero-select'); }
+  if (id === 'modal-io') { $('io-json').value = ''; $('io-msg').textContent = ''; }
+  const inp = $(id).querySelector('input');
+  if (inp) setTimeout(() => inp.focus(), 50);
+}
+function closeModal(id) { $(id).classList.remove('on'); }
+function overlayClick(e, id) { if (e.target === e.currentTarget) closeModal(id); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape')
+    document.querySelectorAll('.overlay.on').forEach(m => m.classList.remove('on'));
+});
+
+// ══════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════
+function $(id) { return document.getElementById(id); }
+function eh(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function ea(s) { return String(s).replace(/"/g,'&quot;'); }
+
+// ══════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════
+(function init() {
+  const d = new Date();
+  $('h-date').textContent = d.toLocaleDateString('pt-BR', {
+    weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+  }).toUpperCase();
+
+  initToday();
+  renderHeroes();
+  renderLinks();
+  renderTasks();
+  updateBadge();
+  renderGraph();
+})();
+</script>
 </body>
 </html>
